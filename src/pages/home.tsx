@@ -6,6 +6,11 @@ const tools = [
     description: "Generate images from color palettes.",
     href: "/palette-generator",
   },
+  {
+    name: "Image Inspector",
+    description: "Inspect the colors, frames and palette of an image.",
+    href: "/image-inspector",
+  },
 ]
 
 export default function Home() {

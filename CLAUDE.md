@@ -11,9 +11,8 @@ npm run typecheck  # Type-check without emitting
 npm run lint       # ESLint
 npm run format     # Prettier (sorts Tailwind classes automatically)
 npm run preview    # Preview production build
+npm run test:e2e   # Playwright tests in Chromium and Firefox
 ```
-
-No test runner is configured.
 
 ## Adding shadcn/ui components
 

@@ -187,10 +187,15 @@ export default function PaletteGenerator() {
     })
   }, [])
 
-  useEffect(() => {
-    setBgColor(prev => (prev && !colors.includes(prev) ? null : prev))
-    setTextColor(prev => (prev && !colors.includes(prev) ? null : prev))
-  }, [colors])
+  const [syncedColors, setSyncedColors] = useState(colors)
+  if (syncedColors !== colors) {
+    setSyncedColors(colors)
+    if (bgColor && !colors.includes(bgColor)) setBgColor(null)
+    if (textColor && !colors.includes(textColor)) setTextColor(null)
+    if (colors.length === 0) {
+      setOpenSections(prev => prev.filter(s => s !== 'settings'))
+    }
+  }
 
   useEffect(() => {
     if (!canvasRef.current || colors.length === 0) return
@@ -199,12 +204,6 @@ export default function PaletteGenerator() {
     drawPalette(canvasRef.current, colors, bg, text, activeGlyphs)
     setCanvasDims({ width: canvasRef.current.width, height: canvasRef.current.height })
   }, [colors, bgColor, textColor, activeGlyphs])
-
-  useEffect(() => {
-    if (colors.length === 0) {
-      setOpenSections(prev => prev.filter(s => s !== 'settings'))
-    }
-  }, [colors])
 
   function setColorsAndOpenSettings(newColors: string[]) {
     setColors(newColors)
